@@ -1,0 +1,15 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TestController;
+
+Route::inertia('/', 'welcome')->name('home');
+
+Route::get('/Nama', [TestController::class, 'Nama']);
+Route::get('/sapa/{nama}', [TestController::class, 'sapa']);
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+});
+
+require __DIR__.'/settings.php';
